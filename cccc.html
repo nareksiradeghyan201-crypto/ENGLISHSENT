@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Complete Armenian-English Translation Quiz</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 20px auto; padding: 0 20px; background-color: #f4f4f9; }
+        .card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); cursor: pointer; }
+        .armenian { font-size: 1.1em; color: #333; }
+        .english { font-size: 1em; color: #0056b3; font-weight: bold; display: none; margin-top: 8px; border-top: 1px solid #eee; padding-top: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Translation Practice (Full List)</h1>
+    <div id="quiz-container"></div>
+    <script>
+        const data = [
+            { arm: "1. 15-17-րդ դարերը մեծ աշխարհագրական հայտնագործությունների ժամանակաշրջան էին:", eng: "The 15th-17th centuries were the time of great geographic discoveries." },
+            { arm: "2. Ալեքին հաջողվեց զսպել իրեն և խուսափել կռվից:", eng: "Alec managed to hold in and avoid a fight." },
+            { arm: "3. Ամեն առավոտ դպրոցը կենդանանում է բազմաթիվ երեխաների ձայներով:", eng: "Every morning the school comes alive with many children's voices." },
+            { arm: "4. Այս առաջադրանքը չափազանց հեշտ է քեզ նման առաջադեմ ուսանողի համար:", eng: "This task is too easy for such an advanced student as you." },
+            { arm: "5. Այս դեղամիջոցը կթեթևացնի ձեր գլխացավը:", eng: "This medicine will relieve your headache." },
+            { arm: "6. Այս երկու քույրերի միջև հսկայական տարբերություն կա:", eng: "There is an immense difference between these 2 sisters." },
+            { arm: "7. Այս հյուրանոցը շուտով չի վերանորոգվի, որովհետև բանվորները չեն շտապում:", eng: "This hotel will not be repaired soon because the workers are taking their time." },
+            { arm: "8. Այս փողոցի տներից ոչ մեկը ժամանակակից տեսք չունի:", eng: "None of the houses in this street looks modern." },
+            { arm: "9. Անգլիացիները շատ կապված են իրենց ազգային ավանդույթներին:", eng: "The English are very attached to their national traditions." },
+            { arm: "10. Ես անձամբ այն կարծիքին եմ, որ արձակուրդն անցկացնելու լավագույն միջոցը ճամփորդելն է:", eng: "I personally hold the view that the best way of having a holiday is to travel." },
+            { arm: "11. Աննան իմ համամայր քույրն է (խորթ քույր): Մենք նույն մայրն ունենք, բայց տարբեր հայրեր:", eng: "Ann is my half-sister. We have the same mother but different fathers." },
+            { arm: "12. Աննան իր ընկերների մեջ ամենասահունն է խոսում անգլերեն:", eng: "Ann speaks English the most fluently of her friends." },
+            { arm: "13. Աննան միշտ պարծենում է (ցուցադրում է իրեն):", eng: "Ann is always showing off." },
+            { arm: "14. Աննան միշտ ցանկացել է լինել դասարանի լավագույն աշակերտը:", eng: "Ann has always wanted to be the top of the class." },
+            { arm: "15. Աննան փորձեց այդ մասին խոսել քրոջ հետ, բայց նա ընդհանրապես չէր լսում:", eng: "Ann tried to talk to her sister about it, but she wouldn't listen at all." },
+            { arm: "16. Աշխարհում լեզուների բազմազանությունն այնքան մեծ է, որ մենք չենք կարող բոլորն իմանալ:", eng: "The variety of languages in the world is so great that we can't know them all." },
+            { arm: "17. Արժե՞ գիտել նոր ներկայացումը: Այո, այն շատ հետաքրքիր է:", eng: "Is it worth to watch the new play? Yes it is very interesting." },
+            { arm: "18. Արյունը հոսում է երակներով:", eng: "Blood flows through veins." },
+            { arm: "19. Բոլոր մարդիկ մսից ու արյունից են կերտված: Դուք պետք է զգույշ լինեք նրանց կյանքի հանդեպ:", eng: "All people are made of flesh and blood. You must be careful with their life." },
+            { arm: "20. Բոլոր ուղևորներից պահանջվում է ցույց տալ իրենց տոմսերը:", eng: "All passengers are required to show their tickets." },
+            { arm: "21. Գերմաներենի իմ գիտելիքները սահմանափակվում են 5-6 արտահայտությամբ:", eng: "My knowledge of German is limited by 5-6 phrases." },
+            { arm: "22. Գնացքը կանգ առավ կայարանում՝ նոր ուղևորներ վերցնելու համար:", eng: "The train stopped at the station to take in new passengers." },
+            { arm: "23. Գողը հանձնվեց ոստիկանությանը:", eng: "The thief was handed over to the police." },
+            { arm: "24. Գրասենյակն ունի քարտուղարի թափուր հաստիք:", eng: "The office has a vacancy for a secretary." },
+            { arm: "25. Դեն նետեց այս կարտոֆիլները, դրանք փտած են:", eng: "Throw these potatoes away, they are rotten." },
+            { arm: "26. Դեմ չե՞ք, եթե բացեմ պատուհանը:", eng: "Do you mind my opening the window?" },
+            { arm: "27. Դուք ինքնե՞րդ եք ներկում ձեր տան դռներն ու պատուհանները, թե՞ ներկել եք տալիս:", eng: "Do you paint the doors and windows of your house yourself or do you have them painted?" },
+            { arm: "28. Դու կարող էիր ինձ ասել ամբողջ ճշմարտությունը: Հիմա արդեն չափազանց ուշ է:", eng: "You could have told me the whole truth. It is too late now." },
+            { arm: "29. Դուք երբևէ փորձե՞լ եք ելակի համով պաղպաղակ:", eng: "Have you ever tasted strawberry flavored ice cream?" },
+            { arm: "30. Դուք ինձ շփոթում եք մեկ ուրիշի հետ, իմ անունը Ֆրեդ չէ:", eng: "You are confusing me with someone else, my name is not Fred." },
+            { arm: "31. Կարո՞ղ եք մեզ ապահովել անհրաժեշտ ողջ սարքավորումներով:", eng: "Can you supply us with all the equipment required?" },
+            { arm: "32. Կխնամե՞ք իմ ծաղիկները, քանի դեռ ես բացակայում եմ:", eng: "Will you take care of my flowers while I am away?" },
+            { arm: "33. Դուք պետք է օգտվեք լավ եղանակից և ներկեք ցանկապատը:", eng: "You should take the advantage of fine weather and paint the fence." },
+            { arm: "34. Ե՞րբ կկայանա շրջանավարտների ամենամյա հանդիպումը:", eng: "When will the annual meeting of graduates take place?" },
+            { arm: "35. Եթե ես այսքան շատ ընկերներ չունենայի, ինձ շատ միայնակ կզգայի:", eng: "If I didn't have so many friends, I would feel very lonely." },
+            { arm: "36. Եթե չլիներ անձրևը, մենք արդեն զբոսանքի գնացած կլինեինք:", eng: "But for the rain, we would have already gone for a walk." },
+            { arm: "37. Եթե խնդիր կա, առաջարկում եմ անմիջապես կապվել մենեջերի հետ:", eng: "If there is a problem, I suggest contacting with the manager immediately." },
+            { arm: "38. Առաջարկում եմ նախ նախաճաշել, հետո գնալ զբոսանքի:", eng: "I suggest having breakfast first then going for a walk." },
+            { arm: "39. Ավելի լավ է ես ձեզ այստեղ սպասեմ:", eng: "I had better wait for you here." },
+            { arm: "40. Ես տարբեր մրգեր գնեցի՝ խնձոր, տանձ, ծիրան և դեղձ:", eng: "I bought various fruits; apples, pears, apricots and peaches." },
+            { arm: "41. Ես նամակ եմ գրում՝ շնորհակալություն հայտնելու երեկվա հրաշալի երեկույթի համար:", eng: "I am writing a letter to thank you for the nice yesterday party." },
+            { arm: "42. Ես առարկում եմ մեկ այլ քաղաք տեղափոխվելուն:", eng: "I object moving to another city." },
+            { arm: "43. Ես դեն նետեցի կոշիկները, որովհետև դրանք մաշված էին:", eng: "I threw the shoes away because they were worn out." },
+            { arm: "44. Ես կխոսեմ կա՛մ Վիկտորի, կա՛մ Սեմի հետ:", eng: "I will speak either to Victor or to Sam." },
+            { arm: "46. Ես միշտ նշել եմ, որ Մերիին երաժշտական տաղանդ (ձիրք) ունի:", eng: "I have always pointed that Mary has a gift for music." },
+            { arm: "47. Ես չեմ կարող ասել, թե որ մասնագիտություններն են հեղինակավոր այս օրերին, որովհետև դրանք շատ արագ են փոխվում:", eng: "I cannot say what professions are prestigious these days, because they change very quickly." },
+            { arm: "48. Ես սովոր չեմ կծու կերակուր ուտելուն:", eng: "I am not used to eating spicy food." },
+            { arm: "49. Ես չկարողացա ուտել սեղանին դրված բազմազան աղցաններից ոչ մեկը:", eng: "I could not eat any of the various salads on the table." },
+            { arm: "50. Իմ այգում ես մի քանի հազվագյուտ բույսեր ունեմ:", eng: "I have some rare plants in my garden." },
+            { arm: "51. Ես փորձեցի հետ պահել նրան իր սխալ որոշումից, բայց չկարողացա:", eng: "I tried to hold him back from his wrong decision, but I couldn't." },
+            { arm: "52. Երանի հիմա ամառ լիներ: Ես արձակուրդում կլինեի:", eng: "I wish it were summer now. I would be on vacation." },
+            { arm: "53. Երանի ես այն ժամանակ իմանայի ճշմարտությունը:", eng: "I wish I knew the truth then." },
+            { arm: "54. Երգը չափազանց դանդաղ է հնչում: Ես չեմ հասկանում բառերը:", eng: "The song sounds too slow. I don't understand the words." },
+            { arm: "55. Երկու ամսական երեխաները չեն կարող պինդ սնունդ ուտել:", eng: "Two months old babies cannot eat solid food." },
+            { arm: "56. Թոմը չի կարողանում կենտրոնանալ աշխատանքի վրա, երբ քաղցած է:", eng: "Tom cannot concentrate on the work when he is hungry." },
+            { arm: "57. Ժամանակակից դպրոցները պետք է օգտագործեն առաջադեմ տեխնոլոգիաներ:", eng: "Modern schools should use advanced technologies." },
+            { arm: "58. Ի զարմանս մեզ՝ այս անգամ Թոմը մեզ արժանապատիվ պատասխան տվեց:", eng: "To our surprise this time Tom gave us a dignified answer." },
+            { arm: "59. Իմ ամենամեծ ցանկությունն է այցելել Իտալիա:", eng: "My greatest desire is to visit Italy." },
+            { arm: "60. Ինչո՞ւ ես դողում, Դիանա: Կարծում եմ՝ այստեղ ցուրտ չէ:", eng: "Why are you trembling Diana? I think it is not cold here." },
+            { arm: "61. Ինչո՞ւ են ինձ վրա հարձակվում (մեղադրում): Դա իմ մեղքը չէ:", eng: "Why drop on me. It is not my fault." },
+            { arm: "62. Ինչ վերաբերում է ինձ, նրանք դեռ չեն նշանակել իրենց ամուսնության օրը:", eng: "As for me they haven't fixed the day of their marriage yet." },
+            { arm: "63. Իրավիճակը չափազանց բարդ է, եկեք այն քննարկենք ավելի ուշ:", eng: "The situation is too complicated, let's discuss it later." },
+            { arm: "64. Լավ աշակերտները երբեք չեն օգտագործում շպարգալկաներ (ծրագրեր):", eng: "Good pupils never use cheat-sheets." },
+            { arm: "65. Լուսինն համաձայնեց գալ մեզ հետ, բայց մեծ դժկամությամբ:", eng: "Lucy agreed to come with us but with great reluctant." },
+            { arm: "66. Խմբում ընդամենը 7 հոգի է մնացել, 5-ը դուրս են մնացել անցյալ ամիս:", eng: "There are only 7 people left in the group, 5 dropped out last month." },
+            { arm: "67. Խոհանոցից լսվող սպասքի չխկոցը նշան էր, որ ճաշը պատրաստ է:", eng: "The clatter of dishes from the kitchen was a sign that dinner was ready." },
+            { arm: "68. Ծառը մերկ էր: Վրան տերևներ չկային:", eng: "The tree was bare. There were no leaves on it." },
+            { arm: "69. Ծերունին կանգ առավ մի փոքր հանգստանալու համար:", eng: "The old man stopped to have little rest." },
+            { arm: "70. Կախարդը թափահարեց ձեռքը, և նապաստակը անհետացավ:", eng: "The wizard waved her hand and the rabbit vanished." },
+            { arm: "71. Կանադայի բնակչության մեծամասնությունը ապրում է ավաններում և քաղաքներում:", eng: "The majority of the Canadian population lives in towns and cities." },
+            { arm: "72. Կարիք չկա փնտրելու տատիկի ակնոցը: Նա արդեն գտել է այն:", eng: "You don't need to look for your grandmother's glasses. She has already found them." },
+            { arm: "73. Կարծում եմ՝ արժե գնել այս սպորտային հագուստը (համազգեստը):", eng: "I think it is worth to buy this sports outfit." },
+            { arm: "74. Կարո՞ղ եք առանձնացնել (հանել) դռան բռնակը:", eng: "Can you detach the handle from the door?" },
+            { arm: "75. Խնդրում եմ, կարո՞ղ եք ինձ կա՛մ ձուկ, կա՛մ հավ մատուցել:", eng: "Can you serve me either fish or chicken, please?" },
+            { arm: "76. Կարո՞ղ եք մեզ ապահովել անհրաժեշտ ողջ սարքավորումներով:", eng: "Can you supply us with all the equipment required?" },
+            { arm: "77. Հայաստանի դրոշը ծածանվում էր քամուց:", eng: "The flag of Armenia was flapping in the wind." },
+            { arm: "78. Գողը շատ խելացի էր, և ոստիկանությունը երկար ժամանակ չէր կարողանում բռնել նրան:", eng: "The thief was very smart and the police couldn't catch him for a long time." },
+            { arm: "79. Երեկույթից հետո սենյակում սոսկալի թափվածություն (անկարգություն) էր:", eng: "There was a terrible mess in the room after the party." },
+            { arm: "80. Հարցազրույցի վերջում նրանք ինձ նոր աշխատանք առաջարկեցին:", eng: "At the end of interview they offered me a new job." },
+            { arm: "81. Հեռուստացույցի բարձր ձայնը սովորաբար ազդում է իմ նյարդերի վրա:", eng: "The loud sound of television usually gets on my nerves." },
+            { arm: "82. Հիվանդանոցի բուժքույրը կրում էր օսլայած սպիտակ գլխարկ:", eng: "The nurse in the hospital wore a starched white cap." },
+            { arm: "83. Հիվանդանոցում սննդային թունավորման հինգ դեպք կա:", eng: "There are five cases of food poisoning in the hospital." },
+            { arm: "84. Հնարավոր է՝ դուք ճիշտ եք, բայց դուք պետք է ապացուցեք դա:", eng: "May be you are right, but you have to prove it." },
+            { arm: "85. Մայրս սովորաբար տանը սննդի լավ պաշար է ունենում:", eng: "My mother usually has a good supply of food at home." },
+            { arm: "86. Մարդը չի կարող միշտ ունենալ այն, ինչ ցանկանում է:", eng: "A person can't always have what he wants." },
+            { arm: "87. Մենք 10 ֆունտ առաջարկեցինք այդ հազվագյուտ գրքի համար:", eng: "We offered 10 pounds for that rare book." },
+            { arm: "88. Մենք գնացինք այդ ֆիլմը դիտելու, որովհետև դուք էիք այն առաջարկել:", eng: "We went to watch that film because you had suggested it." },
+            { arm: "89. Մեր ամենամեծ ցանկությունն է այցելել Իսպանիա:", eng: "Our greatest desire is to visit Spain." },
+            { arm: "90. Մենք դեռ չենք որոշել (նշանակել) մեր հանդիպման օրը:", eng: "We haven't fixed the day of our meeting yet." },
+            { arm: "91. Մենք կանգ առանք հին եկեղեցու մոտ՝ հիանալու նրա գեղեցիկ ճարտարապետությամբ:", eng: "We stopped (stood-hold off) at the old church to admire its beautiful architecture." },
+            { arm: "92. Մեզ թույլատրվում է ջինսեր կրել դպրոցում, եթե ցանկանում ենք:", eng: "We are allowed (can) to wear jeans in our school if we want." },
+            { arm: "93. Մեր ճաշակները տարբեր են, ես այս 5 զույգ կոշիկներից ոչ մեկը չեմ գնի:", eng: "Our taste is differ, I wouldn't buy any of these 5 shoes." },
+            { arm: "94. Մեր տնից մինչև կայարան մեկ ժամվա հեռավորություն է:", eng: "It is one hour distance from our house to the station." },
+            { arm: "95. Մերին հակված է հեռու մնալ այն մարդկանցից, ովքեր փորձում են չափազանց հանկարծակի ընկերանալ:", eng: "Mary tends to hold off from people who try to be friendly too suddenly." },
+            { arm: "96. Մերին շատ բարկացած էր, բայց կարողացավ զսպել իր զգացմունքները:", eng: "Mary was very angry but managed to hold in her feelings." },
+            { arm: "97. Շուտով մեքենան անհետացավ տեսադաշտից:", eng: "Soon the car vanished from the sight." },
+            { arm: "98. Մի՛ անհանգստացրեք նրան ձեր հիմար հարցերով:", eng: "Don't bother him with your silly questions." },
+            { arm: "99. Զբաղվիր քո գործերով, նա խաբել է, և պետք է պատժվի:", eng: "Mind your own business he cheated and must be punished." },
+            { arm: "100. Նա դպրոց է գնում ամեն օր, բացի շաբաթ օրվանից: Շաբաթը նրա հանգստյան օրն է:", eng: "He goes to school every day except Saturday. Saturday is his day off." },
+            { arm: "101. Նա դեռ ծամում էր իր ուտելիքը, երբ զանգը հնչեց:", eng: "He was still chewing his food when the bell rang." },
+            { arm: "102. Նա երկու շաբաթ անց դուրս մնաց քոլեջից:", eng: "He dropped out of the college after two weeks." },
+            { arm: "103. Նա խելացի տղա չէ, ես կասեի՝ նա բավականին հիմար է:", eng: "He is not a clever (smart) boy, I would say he is quite stupid." },
+            { arm: "104. Նա մեկնեց ձեռքը՝ ինձ բարևելու համար:", eng: "He held out his hand to greet me." },
+            { arm: "105. Նա ողջունեց ինձ և մեկնեց իր ձեռքը:", eng: "He greeted me and held his hand out." },
+            { arm: "106. Նա ցանկանում էր համալսարան ընդունվել և արձանագրվեց անգլերենի նախապատրաստական դասընթացին:", eng: "He wanted to enter the university and enrolled on a preparatory English course." },
+            { arm: "107. Նախագահը պետք է այցելի մեր երկիր հաջորդ ամիս:", eng: "The president should visit our country next month." },
+            { arm: "108. Նավը բախվեց փոթորկոտ ծովին:", eng: "The ship faced the stormy sea." },
+            { arm: "109. Նոր կոշիկները սովորաբար կոշտ են լինում:", eng: "New shoes are usually stiff." },
+            { arm: "110. Նրա դեմքը սառն էր և անտարբեր:", eng: "His face was cold and indifferent." },
+            { arm: "111. Ես պատրաստվում եմ հագնել իմ նոր շքեղ զգեստը նրա ծննդյան օրը:", eng: "I am going to wear my new smart dress on his birthday." },
+            { arm: "112. Նրա կնճռոտ դեմքին արցունքներ կային:", eng: "There were tears on her wrinkled face." },
+            { arm: "113. Նրա քույրը ի ծնե համր է:", eng: "His sister is dumb from birth." },
+            { arm: "114. Նրանք ինձ դեռ նոր աշխատանք չեն առաջարկել:", eng: "They haven't offered me a new job yet." },
+            { arm: "115. Նրանք մեզ հուզիչ (տպավորիչ) ներկայացում մատուցեցին:", eng: "They gave us a thrilling performance." },
+            { arm: "116. Այս երկու բառերը շփոթելը շատ հեշտ է:", eng: "It is very easy to confuse these two words." },
+            { arm: "117. Շունը սողաց մեքենայի տակ՝ թաքնվելու համար:", eng: "The dog crept under the car to hide." },
+            { arm: "118. Վատնող (վատնող) մարդիկ հարստանալու քիչ հնարավորություն ունեն:", eng: "Wasteful people have little chance to getting rich." },
+            { arm: "119. Ո՛չ իմ ընկերները, ո՛չ էլ ես երբեք չենք լսել այս գրողի մասին:", eng: "Neither my friends nor me have ever heard of this writer." },
+            { arm: "120. Ո՞վ է ղեկավարում այս ֆուտբոլային ակումբը:", eng: "Who runs this football club?" },
+            { arm: "121. Ո՞վ կարող է հետ պահել նրան այդ սխալ որոշումը կայացնելուց:", eng: "Who can hold him off for making that wrong decision?" },
+            { arm: "122. Ո՞ւմ են մեղադրում գնացքը ուշանալու համար:", eng: "Whom do you blame from missing the train?" },
+            { arm: "123. Ոչ ոք դեմ չէր տանը մի քիչ երկար մնալուն և լուրերը մինչև վերջ դիտելուն:", eng: "No one minded of staying at home a little longer and watching the news until the end." },
+            { arm: "124. Ոչ ոք չի կարող ինձ ստիպել ստել:", eng: "No one can force me to tell a lie." },
+            { arm: "125. Ոստիկանությունը կոտրեց դուռը և խուժեց տուն:", eng: "The police forced the door and rushed into the house." },
+            { arm: "126. Ձեր կարծիքով ո՞րն է ավելի կարևոր՝ ունենալ բարձր վարձատրվող աշխատա՞նք, թե՞ հեղինակավոր աշխատանք:", eng: "Which do you think is more important to have a well-paid job or a prestigious job?" },
+            { arm: "127. Որքանով ես գիտեմ, նրանք դեռ չեն որոշել իրենց ամուսնության օրը:", eng: "As far as I know they haven't fixed the day of their marriage yet." },
+            { arm: "128. Ուսուցիչը խնդրեց աշակերտներին բաժանել իրենց աշխատանքները:", eng: "The teacher asked the pupils to hand out their works." },
+            { arm: "129. Ուտելիքը դառն համ ունի, ես չեմ ուզում այն ուտել:", eng: "The food tastes bitter, I don't want to eat it." },
+            { arm: "130. Ո՞ւմ են մեղադրում գնացքը բաց թողնելու համար:", eng: "Whom do you blame for missing the train?" },
+            { arm: "131. Ջեյնը դասարանի լավագույն աշակերտներից է: Նրա պատասխանները միշտ խելացի են:", eng: "Jane is the top of the class. Her answers are always smart." }
+        ];
+
+        const container = document.getElementById('quiz-container');
+        data.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `<div class="armenian">${item.arm}</div><div class="english">${item.eng}</div>`;
+            card.onclick = () => {
+                const engDiv = card.querySelector('.english');
+                engDiv.style.display = engDiv.style.display === 'block' ? 'none' : 'block';
+            };
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
